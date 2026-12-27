@@ -1,0 +1,41 @@
+import numpy as np
+
+def normalize(v: np.ndarray, eps: float = 1e-12) -> np.ndarray:
+    norm = np.linalg.norm(v)
+
+    if norm < eps:
+        return np.zeros_like(v, dtype=float)
+
+    return v / norm
+
+
+# Single vector normalization
+vel = np.array([3.0, 4.0, 0.0])
+
+unit_vel = normalize(vel)
+
+print("Normalized velocity:", unit_vel)
+print("Length:", np.linalg.norm(unit_vel))
+
+
+# Batch normalization for rows of embeddings (N x D)
+embeddings = np.array([
+    [3.0, 4.0],
+    [0.0, 5.0],
+    [1.0, 0.0]
+])
+
+norms = np.linalg.norm(embeddings, axis=1, keepdims=True)
+
+unit_embeddings = np.divide(
+    embeddings,
+    norms,
+    out=np.zeros_like(embeddings, dtype=float),
+    where=norms > 0
+)
+
+print("\nOriginal embeddings:")
+print(embeddings)
+
+print("\nNormalized embeddings:")
+print(unit_embeddings)
